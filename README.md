@@ -38,3 +38,7 @@ I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. T
 [Full SN.AI.l case study](https://matthewsakhno.com/sn-ai-l-building-an-ai-robot-at-isir/)
 
 [All projects](https://github.com/MatthewSak/engineering-portfolio)
+
+## Engineering report and project files
+
+[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
