@@ -4,6 +4,8 @@
 
 SN.AI.l gives students a physical robot they can drive, observe, and program through a browser. On the ISIR team, I built the browser interface, integrated navigation and vision on the Jetson, and designed the control board that moves the robot.
 
+[Engineering report](docs/engineering-report.pdf) · [Visual programming demo](https://www.youtube.com/watch?v=qjsBGq3vpX0) · [Object recognition demo](https://www.youtube.com/watch?v=cZcFlaRdrOE)
+
 ![SN.AI.l on the lab workbench with its blue shell and forward-facing depth camera](https://matthewsakhno.com/wp-content/uploads/2021/06/snail-doc-image-1.webp)
 
 ## What students can do
@@ -20,20 +22,24 @@ Students drive the robot, record sensor inputs, and test a change to the robot�
 
 ```mermaid
 flowchart LR
-    Browser["Browser controls and editors"] <-->|"Commands, camera, map"| Jetson["Jetson Orin Nano"]
-    Camera["Depth camera and 360° LiDAR"] --> Jetson
-    Jetson <-->|"Serial commands and odometry"| ESP["ESP32 motion controller"]
-    ESP --> Wheels["Four stepper channels"]
-    Wheels -->|"Encoder feedback"| ESP
+    Sensors["Depth camera and 360° LiDAR"] --> Jetson["Jetson Orin Nano<br/>FastAPI, ROS 2, RTAB-Map and recognition"]
+    Browser["Browser<br/>Drive, map, Blockly and Python"] <-->|"Movement, camera and map"| Jetson
+    Jetson <-->|"Serial motion and odometry"| ESP["ESP32 motion-control board"]
+    ESP -->|"STEP and DIR"| Motors["Four stepper motors"]
+    Encoders["Wheel encoders"] -->|"Wheel feedback"| ESP
 ```
 
 I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. The mapper uses wheel odometry alongside LiDAR scans to estimate motion. During the object recognition demo, estimating distance from pixels inside the detection box let a program act on what it saw. That estimate can also pick up background pixels, which gives students a concrete limitation to explore.
 
 ## In the demos
 
-- [Object recognition](https://www.youtube.com/watch?v=cZcFlaRdrOE) shows detections in the browser.
-- [Visual programming](https://www.youtube.com/watch?v=qjsBGq3vpX0) shows the student-facing editor.
-- [Motion-control PCB](https://github.com/MatthewSak/snail-motion-control) covers the four-layer board, power sequencing, and hardware bring-up.
+| Demo or hardware | What it shows |
+|---|---|
+| [Object recognition](https://www.youtube.com/watch?v=cZcFlaRdrOE) | The browser displays detections from the robot. |
+| [Visual programming](https://www.youtube.com/watch?v=qjsBGq3vpX0) | The Blockly interface for building a student program. |
+| [Motion-control PCB](https://github.com/MatthewSak/snail-motion-control) | The four-layer board, power sequencing, and bench bring-up. |
+
+The demos show the integration running on the robot. The [report](docs/engineering-report.md) describes the follow-up checks for mapping consistency, recognition accuracy, and control latency.
 
 [Full SN.AI.l case study](https://matthewsakhno.com/sn-ai-l-building-an-ai-robot-at-isir/)
 
