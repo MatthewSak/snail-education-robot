@@ -22,14 +22,14 @@ Students drive the robot, record sensor inputs, and test a change to the robot�
 
 ```mermaid
 flowchart LR
-    Sensors["Depth camera and 360° LiDAR"] --> Jetson["Jetson Orin Nano<br/>FastAPI, ROS 2, RTAB-Map and recognition"]
+    Sensors["Intel RealSense depth camera and 360° LiDAR"] --> Jetson["Jetson Orin Nano<br/>FastAPI, ROS 2, RTAB-Map and recognition"]
     Browser["Browser<br/>Drive, map, Blockly and Python"] <-->|"Movement, camera and map"| Jetson
     Jetson <-->|"Serial motion and odometry"| ESP["ESP32 motion-control board"]
     ESP -->|"STEP and DIR"| Motors["Four stepper motors"]
     Encoders["Wheel encoders"] -->|"Wheel feedback"| ESP
 ```
 
-I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. The mapper uses wheel odometry alongside LiDAR scans to estimate motion. During the object recognition demo, estimating distance from pixels inside the detection box let a program act on what it saw. That estimate can also pick up background pixels, which gives students a concrete limitation to explore.
+I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. The mapper uses wheel odometry alongside LiDAR scans to estimate motion. I used RealSense depth readings inside each detection box to estimate how far the robot was from the object. That estimate can also pick up background pixels, which gives students a concrete limitation to explore.
 
 ## In the demos
 

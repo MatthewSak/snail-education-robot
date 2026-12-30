@@ -60,7 +60,7 @@ SN.AI.l is a robot for teaching students how a program can use live sensor data 
 Browser & Live camera, directional controls, three.js map visualization, a Blockly editor, and a text editor for Python. \\
 Jetson Orin Nano & Linux, FastAPI, ROS 2 navigation, Dockerized RTAB-Map, and object recognition. \\
 ESP32 board & Four stepper motor channels, wheel encoder capture, battery sensing, and startup and shutdown control. \\
-Sensors & A depth camera and 360° LiDAR provide visual and range observations. Encoder feedback adds a separate measurement of wheel motion. \\
+Sensors & An Intel RealSense depth camera and 360° LiDAR provide visual and range observations. Encoder feedback adds a separate measurement of wheel motion. \\
 \bottomrule
 \end{tabularx}}
 
@@ -79,7 +79,7 @@ RTAB-Map runs on the Jetson in Docker. The mapping system can use LiDAR scans to
 
 \Needspace{3\baselineskip}\subsection*{Vision and student programming}
 
-The vision integration uses YOLOv8 with ONNX Runtime for predefined classes and includes custom recognition work using NanoOWL and MobileNetV2 embeddings. In the published depth demo, the software uses aligned OAK-D depth readings and estimates the object’s range by averaging depth values in its detection box. The process gives a Blockly or Python exercise a useful input for a stop condition. Background pixels inside the box can bias that distance, especially if the object only occupies a small part of the detected area.
+The vision integration uses YOLOv8 with ONNX Runtime for predefined classes and includes custom recognition work using NanoOWL and MobileNetV2 embeddings. To estimate an object’s distance, the software averages the Intel RealSense depth readings inside its detection box. The process gives a Blockly or Python exercise a useful input for a stop condition. Background pixels inside the box can bias that distance, especially if the object only occupies a small part of the detected area.
 
 \Needspace{3\baselineskip}\section*{Demonstrated behavior and follow-up checks}
 
