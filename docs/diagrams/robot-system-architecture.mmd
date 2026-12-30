@@ -1,0 +1,6 @@
+flowchart LR
+    Sensors["Intel RealSense depth camera and 360° LiDAR"] --> Jetson["Jetson Orin Nano<br/>FastAPI, ROS 2, RTAB-Map and recognition"]
+    Browser["Browser<br/>Drive, map, Blockly and Python"] <-->|"Movement, camera and map"| Jetson
+    Jetson <-->|"Serial motion and odometry"| ESP["ESP32 motion-control board"]
+    ESP -->|"STEP and DIR"| Motors["Four stepper motors"]
+    Encoders["Wheel encoders"] -->|"Wheel feedback"| ESP

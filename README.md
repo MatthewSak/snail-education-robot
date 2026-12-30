@@ -20,14 +20,9 @@ Students drive the robot, record sensor inputs, and test a change to the robotâ€
 | Jetson Orin Nano | FastAPI, ROS 2 navigation, Dockerized RTAB-Map, and object recognition |
 | Motion controller | Custom ESP32 board that drives the wheels and returns encoder data |
 
-```mermaid
-flowchart LR
-    Sensors["Intel RealSense depth camera and 360Â° LiDAR"] --> Jetson["Jetson Orin Nano<br/>FastAPI, ROS 2, RTAB-Map and recognition"]
-    Browser["Browser<br/>Drive, map, Blockly and Python"] <-->|"Movement, camera and map"| Jetson
-    Jetson <-->|"Serial motion and odometry"| ESP["ESP32 motion-control board"]
-    ESP -->|"STEP and DIR"| Motors["Four stepper motors"]
-    Encoders["Wheel encoders"] -->|"Wheel feedback"| ESP
-```
+<img src="docs/diagrams/robot-system-architecture.png" width="591" alt="The Jetson connects the browser and depth and lidar sensors to an ESP32 motion board. The board controls four stepper motors and receives wheel encoder feedback.">
+
+[Editable diagram source](docs/diagrams/robot-system-architecture.mmd)
 
 I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. The mapper uses wheel odometry alongside LiDAR scans to estimate motion. I used RealSense depth readings inside each detection box to estimate how far the robot was from the object. That estimate can also pick up background pixels, which gives students a concrete limitation to explore.
 
