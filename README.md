@@ -39,7 +39,7 @@ I deployed RTAB-Map on the Jetson and displayed its point cloud with three.js. T
 | [Visual programming](https://www.youtube.com/watch?v=qjsBGq3vpX0) | The Blockly interface for building a student program. |
 | [Motion-control PCB](https://github.com/MatthewSak/snail-motion-control) | The four-layer board, power sequencing, and bench bring-up. |
 
-The demos show the integration running on the robot. The [report](docs/engineering-report.md) describes the follow-up checks for mapping consistency, recognition accuracy, and control latency.
+The demos show the integration running on the robot. The [report](docs/engineering-report.pdf) describes the follow-up checks for mapping consistency, recognition accuracy, and control latency.
 
 [Full SN.AI.l case study](https://matthewsakhno.com/sn-ai-l-building-an-ai-robot-at-isir/)
 
@@ -47,4 +47,4 @@ The demos show the integration running on the robot. The [report](docs/engineeri
 
 ## Engineering report and project files
 
-[Engineering report (PDF)](docs/engineering-report.pdf) · [Report source (Markdown)](docs/engineering-report.md)
+[Engineering report (PDF)](docs/engineering-report.pdf) · [LaTeX source](docs/engineering-report.tex)

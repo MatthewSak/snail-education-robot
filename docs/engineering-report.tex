@@ -1,0 +1,122 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=22mm,bottom=21mm,left=22mm,right=22mm]{geometry}
+\usepackage{XCharter}
+\usepackage{xcolor,graphicx,tabularx,booktabs,tikz}
+\usepackage{titlesec,enumitem,needspace,fancyhdr,hyperref}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{1B2837}
+\definecolor{accent}{HTML}{106067}
+\definecolor{muted}{HTML}{506170}
+\definecolor{rulegray}{HTML}{C5D1D6}
+\definecolor{panel}{HTML}{F0F6F6}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdfauthor={Matthew Sakhno}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.05}
+\raggedbottom
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt,leftmargin=1.6em}
+\titleformat{\section}{\normalfont\sffamily\bfseries\large\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{2pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize\sffamily\textcolor{muted}{Matthew Sakhno \enspace / \enspace Engineering report}}
+\fancyfoot[R]{\footnotesize\sffamily\textcolor{muted}{\thepage}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\newcommand{\reportheading}[1]{%
+  \noindent{\small\sffamily\bfseries\color{accent} ENGINEERING REPORT}\par\vspace{4pt}
+  {\raggedright\fontsize{23}{27}\selectfont\bfseries #1\par}\vspace{4pt}
+  {\small\sffamily\href{https://matthewsakhno.com/}{Matthew Sakhno}}\par
+  \vspace{4pt}{\color{rulegray}\hrule height 0.6pt}\vspace{8pt}}
+
+% Diagram boxes use the same labels and directions as the published report.
+\tikzset{component/.style={draw=accent,fill=panel,rounded corners=3pt,
+      minimum height=11mm,text width=27mm,align=center,inner sep=2mm,font=\small\sffamily},
+    cable/.style={draw=accent,thick,-{Stealth}},
+    edgecaption/.style={font=\scriptsize\sffamily,text=muted,align=center,fill=white,inner sep=1pt}}
+\hypersetup{pdftitle={SN.AI.l educational robot engineering report}}
+\begin{document}
+\reportheading{SN.AI.l educational robot}
+
+Matthew Sakhno · Robotics engineering internship at ISIR, 2025
+
+\Needspace{3\baselineskip}\section*{Engineering objective}
+
+SN.AI.l is a robot for teaching students how a program can use live sensor data to change a physical behavior. The student works from a browser and can drive the robot, inspect its sensors, and try a program on the same platform. I developed the browser interface, integrated mapping and vision on the Jetson, and designed the board that drives the wheels. This report covers my integration work within the ISIR team project.
+
+\Needspace{3\baselineskip}\section*{System architecture}
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}Y@{}}
+\toprule
+\textbf{Layer} & \textbf{Responsibility} \\
+\midrule
+Browser & Live camera, directional controls, three.js map visualization, a Blockly editor, and a text editor for Python. \\
+Jetson Orin Nano & Linux, FastAPI, ROS 2 navigation, Dockerized RTAB-Map, and object recognition. \\
+ESP32 board & Four stepper motor channels, wheel encoder capture, battery sensing, and startup and shutdown control. \\
+Sensors & A depth camera and 360° LiDAR provide visual and range observations. Encoder feedback adds a separate measurement of wheel motion. \\
+\bottomrule
+\end{tabularx}}
+
+
+The browser sends a movement request to FastAPI. The Jetson sends the resulting command over serial to the ESP32, which moves the wheels and reports wheel motion back. The camera returns a visual check to the student. Keeping mapping and inference on the robot meant the browser only had to present results and interaction controls.
+
+\Needspace{3\baselineskip}\section*{Integration results}
+
+\Needspace{3\baselineskip}\subsection*{Browser control}
+
+The first working browser version showed a live camera view and a direction pad after two days of development. That baseline exercised the complete path from a control on the browser page to wheel movement and the visible response from the camera. The same browser-to-Jetson boundary was reused as mapping, vision, and student programming features were added.
+
+\Needspace{3\baselineskip}\subsection*{Mapping}
+
+RTAB-Map runs on the Jetson in Docker. The mapping system can use LiDAR scans together with wheel odometry to relate observations taken at different positions. A request to FastAPI starts a map session. The browser polls for its state every five seconds and shows the resulting point cloud in a three.js viewer. The browser controls and map view are part of the same interface.
+
+\Needspace{3\baselineskip}\subsection*{Vision and student programming}
+
+The vision integration uses YOLOv8 with ONNX Runtime for predefined classes and includes custom recognition work using NanoOWL and MobileNetV2 embeddings. In the published depth demo, the software uses aligned OAK-D depth readings and estimates the object’s range by averaging depth values in its detection box. The process gives a Blockly or Python exercise a useful input for a stop condition. Background pixels inside the box can bias that distance, especially if the object only occupies a small part of the detected area.
+
+\Needspace{3\baselineskip}\section*{Demonstrated behavior and follow-up checks}
+
+{\small\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}YY@{}}
+\toprule
+\textbf{System check} & \textbf{Public evidence} & \textbf{Follow-up check} \\
+\midrule
+Browser-to-wheel control & The browser can issue movements while showing the live camera response. & Compare requested movement with direction and encoder feedback over the complete serial path. \\
+Map session & A student can start RTAB-Map and view its point cloud from the same page used for control. & Repeat one route and compare map consistency across runs. \\
+Detection-to-action & The public walkthrough shows a detection and the visual programming interface. & Try the same stop condition with different backgrounds and compare the distance estimate to a known reference distance. \\
+\bottomrule
+\end{tabularx}}
+
+
+The public demonstrations show the integration in operation. A controlled evaluation would be needed to quantify mapping accuracy, recognition performance, or control latency.
+
+\Needspace{3\baselineskip}\section*{Published demos and documentation}
+
+\begin{itemize}
+
+\item
+
+\href{https://www.youtube.com/watch?v=cZcFlaRdrOE}{Object recognition demo}
+
+\item
+
+\href{https://www.youtube.com/watch?v=qjsBGq3vpX0}{Visual programming demo}
+
+\item
+
+\href{https://matthewsakhno.com/sn-ai-l-building-an-ai-robot-at-isir/}{Public SN.AI.l case study and project photographs}
+
+\item
+
+\href{https://github.com/MatthewSak/snail-motion-control}{Motion-control board report and electrical architecture}
+
+\end{itemize}
+
+\end{document}
